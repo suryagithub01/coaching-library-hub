@@ -232,6 +232,59 @@ export const HomePage: React.FC<HomePageProps> = ({
         </section>
       )}
 
+      {/* Campus & Student Life Visual Gallery */}
+      <section className="space-y-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md">
+              Inside Our Campus
+            </span>
+            <h3 className="text-xl font-extrabold text-slate-900 mt-1.5">
+              Built for Focus, Results & Parent Trust
+            </h3>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            {
+              img: '/images/coaching-wing.jpg',
+              label: 'Smart Classrooms (5th–12th)',
+              color: 'bg-indigo-600',
+            },
+            {
+              img: '/images/library-wing.jpg',
+              label: 'Silent Library Cubicles',
+              color: 'bg-teal-600',
+            },
+            {
+              img: '/images/student-success.jpg',
+              label: 'Weekly Tests & Top Results',
+              color: 'bg-amber-500',
+            },
+            {
+              img: '/images/contact-desk.jpg',
+              label: 'Parent Help & Counseling',
+              color: 'bg-rose-500',
+            },
+          ].map((item, i) => (
+            <div
+              key={i}
+              className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition"
+            >
+              <img
+                src={item.img}
+                alt={item.label}
+                className="w-full h-36 sm:h-40 object-cover"
+              />
+              <div className={`h-1.5 ${item.color}`} />
+              <div className="p-3 text-xs sm:text-sm font-bold text-slate-800">
+                {item.label}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Part of SPB — Bottom Colorful Rectangular Banner */}
       <section className="rounded-xl overflow-hidden bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white p-6 sm:p-8 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="space-y-1.5 max-w-2xl">

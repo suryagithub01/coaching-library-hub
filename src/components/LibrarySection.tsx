@@ -171,39 +171,49 @@ export const LibrarySection: React.FC<LibrarySectionProps> = ({
   return (
     <div className="space-y-6">
       {/* Header & Shift Selector */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full mb-2">
-              <Clock className="w-3.5 h-3.5" />
-              Open Daily: 6:00 AM – 10:00 PM (4-Hour Shift Batches)
-            </div>
-            <h2 className="text-xl font-bold text-slate-900">
-              Library Live Seat & Shift Availability
-            </h2>
-            <p className="text-sm text-slate-500">
-              Pick a 4-hour shift below (or enable Multi-Shift Combo) and click any green seat to book instantly.
-            </p>
-          </div>
+      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
+        <div className="h-2 bg-gradient-to-r from-teal-600 via-emerald-500 to-sky-500" />
+        <div className="p-5 space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div className="lg:col-span-8 space-y-2.5">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-teal-600 px-3 py-1 rounded-md">
+                <Clock className="w-3.5 h-3.5" />
+                Open Daily: 6:00 AM – 10:00 PM (4-Hour Shift Batches)
+              </div>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+                Library Live Seat & Shift Availability
+              </h2>
+              <p className="text-sm text-slate-500">
+                Pick a 4-hour shift below (or enable Multi-Shift Combo) and click any green seat to book instantly.
+              </p>
 
-          <label className="inline-flex items-center gap-2.5 bg-slate-100 px-3.5 py-2 rounded-xl cursor-pointer select-none self-start md:self-auto">
-            <input
-              type="checkbox"
-              checked={multiShiftMode}
-              onChange={(e) => {
-                const checked = e.target.checked;
-                setMultiShiftMode(checked);
-                if (!checked && selectedShiftIds.length > 1) {
-                  setSelectedShiftIds([selectedShiftIds[0]]);
-                }
-              }}
-              className="w-4 h-4 accent-indigo-600 rounded"
-            />
-            <span className="text-sm font-medium text-slate-700">
-              Multi-Shift / Full-Day Combo
-            </span>
-          </label>
-        </div>
+              <label className="inline-flex items-center gap-2.5 bg-teal-50 border border-teal-200 px-3.5 py-2 rounded-lg cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={multiShiftMode}
+                  onChange={(e) => {
+                    const checked = e.target.checked;
+                    setMultiShiftMode(checked);
+                    if (!checked && selectedShiftIds.length > 1) {
+                      setSelectedShiftIds([selectedShiftIds[0]]);
+                    }
+                  }}
+                  className="w-4 h-4 accent-teal-600 rounded"
+                />
+                <span className="text-sm font-semibold text-teal-900">
+                  Multi-Shift / Full-Day Combo
+                </span>
+              </label>
+            </div>
+
+            <div className="lg:col-span-4">
+              <img
+                src="/images/library-wing.jpg"
+                alt="Silent Study Library"
+                className="w-full h-40 object-cover rounded-xl border border-slate-200 shadow-xs"
+              />
+            </div>
+          </div>
 
         {/* 4 Shift Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -250,6 +260,7 @@ export const LibrarySection: React.FC<LibrarySectionProps> = ({
               </button>
             );
           })}
+        </div>
         </div>
       </div>
 

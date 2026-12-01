@@ -30,12 +30,16 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings }) => {
     <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
       {/* Contact Info */}
       <div className="lg:col-span-2 space-y-4">
-        <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-5">
+        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
+          <div className="h-2 bg-gradient-to-r from-indigo-600 via-teal-500 to-emerald-500" />
+          <img
+            src="/images/contact-desk.jpg"
+            alt="SPB Reception and Counseling Desk"
+            className="w-full h-44 object-cover border-b border-slate-200"
+          />
+          <div className="p-6 space-y-5">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">
-              Part of SPB
-            </span>
-            <h2 className="text-2xl font-extrabold text-slate-900 mt-3">
+            <h2 className="text-2xl font-extrabold text-slate-900">
               Contact Us
             </h2>
             <p className="text-sm text-slate-500 mt-1">
@@ -83,6 +87,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings }) => {
             <MessageCircle className="w-4 h-4" />
             Chat Directly on WhatsApp
           </a>
+          </div>
         </div>
       </div>
 
