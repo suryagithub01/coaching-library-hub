@@ -172,7 +172,7 @@ export const LibrarySection: React.FC<LibrarySectionProps> = ({
     <div className="space-y-6">
       {/* Header & Shift Selector */}
       <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
-        <div className="h-2 bg-gradient-to-r from-teal-600 via-emerald-500 to-sky-500" />
+        <div className="h-2 bg-teal-600" />
         <div className="p-5 space-y-5">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
             <div className="lg:col-span-8 space-y-2.5">

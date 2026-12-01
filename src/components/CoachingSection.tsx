@@ -74,7 +74,7 @@ export const CoachingSection: React.FC<CoachingSectionProps> = ({
     <div className="space-y-6">
       {/* Header & Class Group Filter */}
       <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
-        <div className="h-2 bg-gradient-to-r from-indigo-600 via-blue-600 to-amber-500" />
+        <div className="h-2 bg-indigo-600" />
         <div className="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           <div className="lg:col-span-8 space-y-3">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-indigo-600 px-3 py-1 rounded-md">

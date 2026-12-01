@@ -20,25 +20,25 @@ export const AboutPage: React.FC<AboutPageProps> = ({ settings, onNavigate }) =>
   const facilities = [
     {
       icon: <Clock className="w-5 h-5 text-teal-600" />,
-      border: 'border-l-4 border-l-teal-500',
+      border: 'border-l-4 border-l-teal-600',
       title: 'Flexible 4-Hour Shifts (6 AM – 10 PM)',
       desc: 'Book 1 shift or combine multiple shifts for 8, 12, or 16 hours of uninterrupted study.',
     },
     {
-      icon: <Wifi className="w-5 h-5 text-sky-600" />,
-      border: 'border-l-4 border-l-sky-500',
+      icon: <Wifi className="w-5 h-5 text-indigo-600" />,
+      border: 'border-l-4 border-l-indigo-600',
       title: 'High-Speed Wi-Fi & Power Backup',
       desc: 'Every desk has individual charging points, bright study lighting, and high-speed internet.',
     },
     {
       icon: <BookOpen className="w-5 h-5 text-indigo-600" />,
-      border: 'border-l-4 border-l-indigo-500',
+      border: 'border-l-4 border-l-indigo-600',
       title: 'Class 5th to 12th Concept Coaching',
       desc: 'Small batches with personal attention, weekly tests, and board exam preparation.',
     },
     {
-      icon: <ShieldCheck className="w-5 h-5 text-amber-600" />,
-      border: 'border-l-4 border-l-amber-500',
+      icon: <ShieldCheck className="w-5 h-5 text-teal-600" />,
+      border: 'border-l-4 border-l-teal-600',
       title: '100% Parent Transparency',
       desc: 'Instant WhatsApp updates for fee receipts, attendance, and library seat renewals.',
     },
@@ -47,7 +47,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ settings, onNavigate }) =>
   return (
     <div className="space-y-6">
       <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
-        <div className="h-2 bg-gradient-to-r from-indigo-600 via-teal-500 to-amber-500" />
+        <div className="h-2 bg-gradient-to-r from-indigo-600 to-teal-600" />
         <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-7 space-y-3">
             <span className="inline-block text-xs font-extrabold uppercase tracking-wider text-white bg-indigo-600 px-3 py-1 rounded-md">
@@ -92,16 +92,16 @@ export const AboutPage: React.FC<AboutPageProps> = ({ settings, onNavigate }) =>
       </div>
 
       {/* Bottom Part of SPB Rectangular Banner */}
-      <div className="rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-md">
+      <div className="rounded-xl bg-gradient-to-r from-indigo-700 to-teal-700 text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-md">
         <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-md">
+          <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-md">
             <Award className="w-4 h-4" />
             A Part of SPB • Satish Pustak Bhandar
           </div>
           <h3 className="text-xl font-extrabold">
             Books, Coaching & Silent Library Under One Roof
           </h3>
-          <p className="text-sm text-amber-50">
+          <p className="text-sm text-indigo-100">
             Because we are a part of SPB, students get textbooks, registers, and exam guides right from Satish Pustak Bhandar.
           </p>
           <div className="flex flex-wrap gap-4 pt-1 text-xs font-bold">
@@ -119,14 +119,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ settings, onNavigate }) =>
             href="https://satish-pustak1.vercel.app/"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white text-orange-700 text-sm font-extrabold hover:bg-amber-50 transition"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white text-indigo-700 text-sm font-extrabold hover:bg-indigo-50 transition"
           >
             SPB Stationary
             <ExternalLink className="w-4 h-4" />
           </a>
           <button
             onClick={() => onNavigate('library')}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 transition cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-teal-500 text-white text-sm font-bold hover:bg-teal-400 transition cursor-pointer"
           >
             Book a Seat
           </button>

@@ -31,7 +31,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings }) => {
       {/* Contact Info */}
       <div className="lg:col-span-2 space-y-4">
         <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
-          <div className="h-2 bg-gradient-to-r from-indigo-600 via-teal-500 to-emerald-500" />
+          <div className="h-2 bg-gradient-to-r from-indigo-600 to-teal-600" />
           <img
             src="/images/contact-desk.jpg"
             alt="SPB Reception and Counseling Desk"

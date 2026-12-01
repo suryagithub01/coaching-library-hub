@@ -43,19 +43,17 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   return (
     <div className="space-y-8">
-      {/* Colorful Rectangular Hero Section with Image */}
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-700 via-blue-700 to-teal-600 text-white shadow-lg">
-        {/* Decorative Rectangular Color Bars */}
+      {/* 2-Color Rectangular Hero Section with Image */}
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-700 to-teal-700 text-white shadow-lg">
+        {/* 2-Color Top Accent Bar */}
         <div className="flex h-2 w-full">
-          <div className="flex-1 bg-amber-400" />
-          <div className="flex-1 bg-rose-500" />
-          <div className="flex-1 bg-emerald-400" />
-          <div className="flex-1 bg-sky-400" />
+          <div className="flex-1 bg-indigo-500" />
+          <div className="flex-1 bg-teal-400" />
         </div>
 
         <div className="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <div className="inline-block bg-amber-400 text-slate-950 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-md shadow-xs">
+            <div className="inline-block bg-white/15 border border-white/25 text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-md">
               Smart Study & Coaching Hub
             </div>
 
@@ -63,37 +61,37 @@ export const HomePage: React.FC<HomePageProps> = ({
               {settings.instituteName}
             </h2>
 
-            <p className="text-sm sm:text-base text-blue-100 leading-relaxed max-w-xl">
+            <p className="text-sm sm:text-base text-indigo-100 leading-relaxed max-w-xl">
               Two separate, focused spaces — <strong>Class 5th–12th Coaching</strong> with live batch tracking and a <strong>Silent Study Library (6 AM – 10 PM)</strong> with 4-hour shift seat booking.
             </p>
 
-            {/* Colorful Rectangular Quick Stats */}
+            {/* 2-Color Rectangular Quick Stats */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
-              <div className="bg-indigo-900/50 border-l-4 border-amber-400 rounded-md px-3.5 py-2.5">
-                <div className="text-xl font-extrabold text-amber-300">{openCoachingSeats}</div>
-                <div className="text-[11px] text-blue-100 font-medium">Coaching Seats Open</div>
+              <div className="bg-indigo-900/45 border-l-4 border-indigo-300 rounded-md px-3.5 py-2.5">
+                <div className="text-xl font-extrabold text-white">{openCoachingSeats}</div>
+                <div className="text-[11px] text-indigo-100 font-medium">Coaching Seats Open</div>
               </div>
-              <div className="bg-teal-900/50 border-l-4 border-emerald-400 rounded-md px-3.5 py-2.5">
-                <div className="text-xl font-extrabold text-emerald-300">{freeShiftSlots}</div>
-                <div className="text-[11px] text-blue-100 font-medium">Library Slots Free</div>
+              <div className="bg-teal-900/45 border-l-4 border-teal-300 rounded-md px-3.5 py-2.5">
+                <div className="text-xl font-extrabold text-white">{freeShiftSlots}</div>
+                <div className="text-[11px] text-teal-100 font-medium">Library Slots Free</div>
               </div>
-              <div className="col-span-2 sm:col-span-1 bg-blue-900/50 border-l-4 border-sky-400 rounded-md px-3.5 py-2.5">
-                <div className="text-xl font-extrabold text-sky-300">6AM–10PM</div>
-                <div className="text-[11px] text-blue-100 font-medium">4-Hour Shift Batches</div>
+              <div className="col-span-2 sm:col-span-1 bg-slate-900/35 border-l-4 border-teal-300 rounded-md px-3.5 py-2.5">
+                <div className="text-xl font-extrabold text-white">6AM–10PM</div>
+                <div className="text-[11px] text-indigo-100 font-medium">4-Hour Shift Batches</div>
               </div>
             </div>
 
             <div className="flex flex-wrap gap-3 pt-1">
               <button
                 onClick={() => onNavigate('coaching')}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-amber-400 text-slate-950 text-sm font-extrabold hover:bg-amber-300 transition shadow-sm cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white text-indigo-700 text-sm font-extrabold hover:bg-indigo-50 transition shadow-sm cursor-pointer"
               >
                 <BookOpen className="w-4 h-4" />
                 Coaching Admissions
               </button>
               <button
                 onClick={() => onNavigate('library')}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white text-teal-800 text-sm font-extrabold hover:bg-teal-50 transition shadow-sm cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-teal-500 text-white text-sm font-extrabold hover:bg-teal-400 transition shadow-sm cursor-pointer"
               >
                 <Armchair className="w-4 h-4" />
                 Book Library Seat
@@ -115,10 +113,10 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* Two Separate Wing Cards with Images & Rectangular Color Accents */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Coaching Wing — Indigo & Amber Rectangular Design */}
+        {/* Coaching Wing — Indigo Rectangular Design */}
         <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
           <div>
-            <div className="h-2 bg-gradient-to-r from-indigo-600 via-blue-600 to-amber-500" />
+            <div className="h-2 bg-indigo-600" />
             <div className="relative h-48 overflow-hidden bg-indigo-50">
               <img
                 src="/images/coaching-wing.jpg"
@@ -128,7 +126,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="absolute top-3 left-3 bg-indigo-700 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-md shadow">
                 Coaching Wing
               </div>
-              <div className="absolute top-3 right-3 bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-1 rounded-md shadow">
+              <div className="absolute top-3 right-3 bg-white text-indigo-700 text-xs font-extrabold px-2.5 py-1 rounded-md shadow">
                 {openCoachingSeats} Seats Open
               </div>
             </div>
@@ -164,10 +162,10 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
 
-        {/* Library Wing — Teal & Emerald Rectangular Design */}
+        {/* Library Wing — Teal Rectangular Design */}
         <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
           <div>
-            <div className="h-2 bg-gradient-to-r from-teal-600 via-emerald-500 to-sky-500" />
+            <div className="h-2 bg-teal-600" />
             <div className="relative h-48 overflow-hidden bg-teal-50">
               <img
                 src="/images/library-wing.jpg"
@@ -177,7 +175,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="absolute top-3 left-3 bg-teal-700 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-md shadow">
                 Library Wing
               </div>
-              <div className="absolute top-3 right-3 bg-emerald-400 text-slate-950 text-xs font-extrabold px-2.5 py-1 rounded-md shadow">
+              <div className="absolute top-3 right-3 bg-white text-teal-700 text-xs font-extrabold px-2.5 py-1 rounded-md shadow">
                 {freeShiftSlots} Slots Free
               </div>
             </div>
@@ -214,10 +212,10 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* Colorful Notice Strip */}
+      {/* Notice Strip — Indigo Accent */}
       {notices.length > 0 && (
-        <section className="bg-white rounded-xl border border-slate-200 border-l-4 border-l-rose-500 p-4 flex flex-col md:flex-row md:items-center gap-3 shadow-xs">
-          <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-white bg-rose-500 px-3 py-1.5 rounded-md shrink-0 self-start md:self-auto">
+        <section className="bg-white rounded-xl border border-slate-200 border-l-4 border-l-indigo-600 p-4 flex flex-col md:flex-row md:items-center gap-3 shadow-xs">
+          <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-white bg-indigo-600 px-3 py-1.5 rounded-md shrink-0 self-start md:self-auto">
             <Bell className="w-3.5 h-3.5" />
             Notices
           </div>
@@ -232,11 +230,11 @@ export const HomePage: React.FC<HomePageProps> = ({
         </section>
       )}
 
-      {/* Campus & Student Life Visual Gallery */}
+      {/* Campus & Student Life Visual Gallery — 2 Brand Colors */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md">
               Inside Our Campus
             </span>
             <h3 className="text-xl font-extrabold text-slate-900 mt-1.5">
@@ -259,12 +257,12 @@ export const HomePage: React.FC<HomePageProps> = ({
             {
               img: '/images/student-success.jpg',
               label: 'Weekly Tests & Top Results',
-              color: 'bg-amber-500',
+              color: 'bg-indigo-600',
             },
             {
               img: '/images/contact-desk.jpg',
               label: 'Parent Help & Counseling',
-              color: 'bg-rose-500',
+              color: 'bg-teal-600',
             },
           ].map((item, i) => (
             <div
@@ -285,17 +283,17 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* Part of SPB — Bottom Colorful Rectangular Banner */}
-      <section className="rounded-xl overflow-hidden bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white p-6 sm:p-8 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-5">
+      {/* Part of SPB — Bottom 2-Color Rectangular Banner */}
+      <section className="rounded-xl overflow-hidden bg-gradient-to-r from-indigo-700 to-teal-700 text-white p-6 sm:p-8 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="space-y-1.5 max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-md">
+          <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-md">
             <Award className="w-4 h-4" />
             A Part of SPB • Satish Pustak Bhandar
           </div>
           <h3 className="text-xl sm:text-2xl font-extrabold">
             Books, Guides & Stationary — All From SPB
           </h3>
-          <p className="text-xs sm:text-sm text-amber-50">
+          <p className="text-xs sm:text-sm text-indigo-100">
             SPB Coaching & Library is a proud part of Satish Pustak Bhandar. Get textbooks, notebooks, and competitive exam material directly from our SPB Stationary store.
           </p>
         </div>
@@ -303,7 +301,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           href="https://satish-pustak1.vercel.app/"
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-white text-orange-700 font-extrabold text-sm hover:bg-amber-50 transition shadow shrink-0 self-start md:self-auto"
+          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-white text-indigo-700 font-extrabold text-sm hover:bg-indigo-50 transition shadow shrink-0 self-start md:self-auto"
         >
           Visit SPB Stationary
           <ExternalLink className="w-4 h-4" />
