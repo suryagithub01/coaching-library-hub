@@ -91,6 +91,40 @@ export function App() {
     storage.setNotices(notices);
   }, [notices]);
 
+  useEffect(() => {
+    const metaMap: Record<ActiveTab, { title: string; desc: string }> = {
+      home: {
+        title: `${settings.instituteName} | Class 5th–12th Coaching & Silent Study Library in Dalmianagar`,
+        desc: 'SPB Coaching & Library at Ekta Chowk, Dalmianagar. Class 5th–12th coaching batches and 4-hour silent library shifts (6 AM–10 PM).',
+      },
+      coaching: {
+        title: `Coaching Classes (5th–12th) | ${settings.instituteName}`,
+        desc: 'Check live seat availability for Class 5th–10th and 11th–12th Science & Commerce batches and apply online.',
+      },
+      library: {
+        title: `Silent Study Library (6 AM–10 PM) | ${settings.instituteName}`,
+        desc: 'Book silent library seats in 4-hour shifts (6–10 AM, 10–2 PM, 2–6 PM, 6–10 PM) for UPSC, SSC & Banking prep.',
+      },
+      about: {
+        title: `About Us | ${settings.instituteName} (Part of SPB)`,
+        desc: 'Learn about SPB Coaching & Library, our AC cabins, Wi-Fi, 4-hour library shifts, and Class 5th–12th faculty.',
+      },
+      contact: {
+        title: `Contact Us | ${settings.instituteName} — Ekta Chowk, Dalmianagar`,
+        desc: `Contact SPB Coaching & Library at ${settings.address}. Call or WhatsApp +91 ${settings.adminWhatsapp} or email ${settings.email}.`,
+      },
+    };
+    const current = isAdminRoute
+      ? {
+          title: `Owner Admin | ${settings.instituteName}`,
+          desc: 'Owner Admin Portal for SPB Coaching & Library.',
+        }
+      : metaMap[activeTab];
+    document.title = current.title;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', current.desc);
+  }, [activeTab, isAdminRoute, settings]);
+
   const handleExitAdmin = () => {
     window.history.pushState({}, '', '/');
     setIsAdminRoute(false);
