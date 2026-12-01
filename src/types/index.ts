@@ -85,7 +85,8 @@ export interface AppSettings {
   upiName: string;
   adminWhatsapp: string;
   address: string;
-  adminPin: string;
+  adminId: string;
+  adminPassword: string;
 }
 
 export interface NoticeItem {

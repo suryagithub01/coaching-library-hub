@@ -28,7 +28,13 @@ import type {
 } from './types';
 import { storage } from './utils/storage';
 
+function isAdminPath(): boolean {
+  if (typeof window === 'undefined') return false;
+  return window.location.pathname.replace(/\/+$/, '') === '/admin';
+}
+
 export function App() {
+  const [isAdminRoute, setIsAdminRoute] = useState<boolean>(isAdminPath);
   const [activeTab, setActiveTab] = useState<ActiveTab>('home');
   const [settings, setSettings] = useState<AppSettings>(() =>
     storage.getSettings(DEFAULT_SETTINGS)
@@ -51,6 +57,12 @@ export function App() {
   const [notices, setNotices] = useState<NoticeItem[]>(() =>
     storage.getNotices(INITIAL_NOTICES)
   );
+
+  useEffect(() => {
+    const onPopState = () => setIsAdminRoute(isAdminPath());
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   useEffect(() => {
     storage.setSettings(settings);
@@ -79,6 +91,12 @@ export function App() {
   useEffect(() => {
     storage.setNotices(notices);
   }, [notices]);
+
+  const handleExitAdmin = () => {
+    window.history.pushState({}, '', '/');
+    setIsAdminRoute(false);
+    setActiveTab('home');
+  };
 
   const handleAddBookings = (newBookings: LibraryBooking[]) => {
     setBookings((prev) => [...newBookings, ...prev]);
@@ -212,6 +230,51 @@ export function App() {
     setNotices(INITIAL_NOTICES);
   };
 
+  if (isAdminRoute) {
+    return (
+      <div className="min-h-screen bg-slate-50">
+        <header className="bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-3.5">
+          <div className="max-w-7xl mx-auto flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center font-extrabold text-xs">
+                SPB
+              </div>
+              <div>
+                <h1 className="text-sm sm:text-base font-bold text-slate-900">
+                  {settings.instituteName} — Owner Admin
+                </h1>
+                <p className="text-[11px] text-slate-500">Centralized Management Portal</p>
+              </div>
+            </div>
+          </div>
+        </header>
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <AdminDashboard
+            students={students}
+            batches={batches}
+            bookings={bookings}
+            shifts={shifts}
+            notices={notices}
+            settings={settings}
+            onToggleFeeStatus={handleToggleFeeStatus}
+            onToggleAttendance={handleToggleAttendance}
+            onDeleteStudent={handleDeleteStudent}
+            onAddBatch={handleAddBatch}
+            onDeleteBatch={handleDeleteBatch}
+            onRemoveBooking={handleRemoveBooking}
+            onRenewBooking={handleRenewBooking}
+            onUpdateShiftFee={handleUpdateShiftFee}
+            onAddNotice={handleAddNotice}
+            onDeleteNotice={handleDeleteNotice}
+            onUpdateSettings={setSettings}
+            onResetDemo={handleResetDemo}
+            onExitAdmin={handleExitAdmin}
+          />
+        </main>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 pb-20 md:pb-0">
       <Navbar
@@ -220,7 +283,7 @@ export function App() {
         settings={settings}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         {activeTab === 'home' && (
           <HomePage
             settings={settings}
@@ -257,32 +320,10 @@ export function App() {
           <AboutPage settings={settings} onNavigate={setActiveTab} />
         )}
         {activeTab === 'contact' && <ContactPage settings={settings} />}
-        {activeTab === 'admin' && (
-          <AdminDashboard
-            students={students}
-            batches={batches}
-            bookings={bookings}
-            shifts={shifts}
-            notices={notices}
-            settings={settings}
-            onToggleFeeStatus={handleToggleFeeStatus}
-            onToggleAttendance={handleToggleAttendance}
-            onDeleteStudent={handleDeleteStudent}
-            onAddBatch={handleAddBatch}
-            onDeleteBatch={handleDeleteBatch}
-            onRemoveBooking={handleRemoveBooking}
-            onRenewBooking={handleRenewBooking}
-            onUpdateShiftFee={handleUpdateShiftFee}
-            onAddNotice={handleAddNotice}
-            onDeleteNotice={handleDeleteNotice}
-            onUpdateSettings={setSettings}
-            onResetDemo={handleResetDemo}
-          />
-        )}
       </main>
 
       <footer className="bg-white border-t border-slate-200 py-6 px-4">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div>
             <strong className="text-slate-800">{settings.instituteName}</strong> • A Part of{' '}
             <a
@@ -295,20 +336,20 @@ export function App() {
             </a>
           </div>
           <div className="flex flex-wrap items-center gap-4 font-medium">
-            <button onClick={() => setActiveTab('home')} className="hover:text-indigo-600 cursor-pointer">
+            <button onClick={() => setActiveTab('home')} className="hover:text-slate-900 cursor-pointer">
               Home
-            </button>
-            <button onClick={() => setActiveTab('about')} className="hover:text-indigo-600 cursor-pointer">
-              About Us
-            </button>
-            <button onClick={() => setActiveTab('contact')} className="hover:text-indigo-600 cursor-pointer">
-              Contact Us
-            </button>
-            <button onClick={() => setActiveTab('library')} className="hover:text-indigo-600 cursor-pointer">
-              Library
             </button>
             <button onClick={() => setActiveTab('coaching')} className="hover:text-indigo-600 cursor-pointer">
               Coaching
+            </button>
+            <button onClick={() => setActiveTab('library')} className="hover:text-teal-600 cursor-pointer">
+              Library
+            </button>
+            <button onClick={() => setActiveTab('about')} className="hover:text-slate-900 cursor-pointer">
+              About Us
+            </button>
+            <button onClick={() => setActiveTab('contact')} className="hover:text-slate-900 cursor-pointer">
+              Contact Us
             </button>
           </div>
         </div>

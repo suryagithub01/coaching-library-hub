@@ -43,6 +43,7 @@ interface AdminDashboardProps {
   onDeleteNotice: (noticeId: string) => void;
   onUpdateSettings: (newSettings: AppSettings) => void;
   onResetDemo: () => void;
+  onExitAdmin: () => void;
 }
 
 export const AdminDashboard: React.FC<AdminDashboardProps> = ({
@@ -64,10 +65,18 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   onDeleteNotice,
   onUpdateSettings,
   onResetDemo,
+  onExitAdmin,
 }) => {
-  const [unlocked, setUnlocked] = useState(true);
-  const [pinInput, setPinInput] = useState('');
-  const [pinError, setPinError] = useState(false);
+  const [unlocked, setUnlocked] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem('spb_admin_auth') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [loginId, setLoginId] = useState('');
+  const [password, setPassword] = useState('');
+  const [authError, setAuthError] = useState(false);
 
   const [activeSubTab, setActiveSubTab] = useState<
     'coaching' | 'batches' | 'library' | 'notices' | 'settings'
@@ -116,12 +125,30 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
   const handleUnlock = (e: React.FormEvent) => {
     e.preventDefault();
-    if (pinInput === settings.adminPin) {
+    if (
+      loginId.trim() === settings.adminId &&
+      password === settings.adminPassword
+    ) {
       setUnlocked(true);
-      setPinError(false);
-      setPinInput('');
+      setAuthError(false);
+      setLoginId('');
+      setPassword('');
+      try {
+        sessionStorage.setItem('spb_admin_auth', '1');
+      } catch {
+        // ignore
+      }
     } else {
-      setPinError(true);
+      setAuthError(true);
+    }
+  };
+
+  const handleLogout = () => {
+    setUnlocked(false);
+    try {
+      sessionStorage.removeItem('spb_admin_auth');
+    } catch {
+      // ignore
     }
   };
 
@@ -167,34 +194,65 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
   if (!unlocked) {
     return (
-      <div className="max-w-md mx-auto bg-white rounded-2xl border border-slate-200 p-6 shadow-sm text-center space-y-4 my-8">
-        <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
-          <Lock className="w-6 h-6" />
+      <div className="min-h-[75vh] flex items-center justify-center px-4">
+        <div className="max-w-md w-full bg-white rounded-3xl border border-slate-200 p-7 shadow-sm space-y-5">
+          <div className="text-center space-y-2">
+            <div className="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center mx-auto">
+              <Lock className="w-5 h-5" />
+            </div>
+            <h2 className="text-xl font-extrabold text-slate-900">Owner Admin Login</h2>
+            <p className="text-xs text-slate-500">
+              {settings.instituteName} • Restricted to Owner
+            </p>
+          </div>
+          <form onSubmit={handleUnlock} className="space-y-3.5">
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                Owner Login ID
+              </label>
+              <input
+                type="text"
+                required
+                value={loginId}
+                onChange={(e) => setLoginId(e.target.value)}
+                placeholder="Enter Login ID"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                Password
+              </label>
+              <input
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter Password"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"
+              />
+            </div>
+            {authError && (
+              <p className="text-xs text-rose-600 font-semibold text-center">
+                Invalid Login ID or Password.
+              </p>
+            )}
+            <button
+              type="submit"
+              className="w-full py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 cursor-pointer transition"
+            >
+              Sign In to Admin Panel
+            </button>
+          </form>
+          <div className="pt-2 border-t border-slate-100 text-center">
+            <button
+              onClick={onExitAdmin}
+              className="text-xs font-semibold text-slate-500 hover:text-slate-900 cursor-pointer"
+            >
+              ← Back to Public Website
+            </button>
+          </div>
         </div>
-        <div>
-          <h3 className="text-lg font-bold text-slate-900">Admin Panel Locked</h3>
-          <p className="text-xs text-slate-500 mt-1">
-            Enter your Admin PIN (default: <code className="bg-slate-100 px-1.5 py-0.5 rounded">1234</code>)
-          </p>
-        </div>
-        <form onSubmit={handleUnlock} className="space-y-3">
-          <input
-            type="password"
-            value={pinInput}
-            onChange={(e) => setPinInput(e.target.value)}
-            placeholder="Enter PIN"
-            className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-center text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          />
-          {pinError && (
-            <p className="text-xs text-rose-600 font-semibold">Incorrect PIN. Try 1234.</p>
-          )}
-          <button
-            type="submit"
-            className="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 cursor-pointer"
-          >
-            Unlock Admin Center
-          </button>
-        </form>
       </div>
     );
   }
@@ -254,11 +312,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
           <div className="flex items-center gap-2">
             <button
-              onClick={() => setUnlocked(false)}
+              onClick={onExitAdmin}
+              className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer"
+            >
+              Public Site
+            </button>
+            <button
+              onClick={handleLogout}
               className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer"
             >
               <Unlock className="w-3.5 h-3.5" />
-              Lock
+              Logout
             </button>
             <button
               onClick={onResetDemo}
@@ -778,17 +842,30 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Admin PIN
+                  Owner Login ID
                 </label>
                 <input
                   type="text"
-                  value={settingsForm.adminPin}
+                  value={settingsForm.adminId}
                   onChange={(e) =>
-                    setSettingsForm({ ...settingsForm, adminPin: e.target.value })
+                    setSettingsForm({ ...settingsForm, adminId: e.target.value })
                   }
                   className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
                 />
               </div>
+            </div>
+            <div className="max-w-xs">
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                Owner Password
+              </label>
+              <input
+                type="password"
+                value={settingsForm.adminPassword}
+                onChange={(e) =>
+                  setSettingsForm({ ...settingsForm, adminPassword: e.target.value })
+                }
+                className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+              />
             </div>
 
             <div className="flex items-center gap-3">

@@ -2,15 +2,10 @@ import React from 'react';
 import {
   Armchair,
   ArrowRight,
-  Award,
   Bell,
   BookOpen,
   CheckCircle2,
-  Clock,
   ExternalLink,
-  MessageCircle,
-  Sparkles,
-  Users,
 } from 'lucide-react';
 import { LIBRARY_SEATS } from '../data/seedData';
 import type {
@@ -35,7 +30,6 @@ export const HomePage: React.FC<HomePageProps> = ({
   settings,
   bookings,
   batches,
-  studyLogs,
   notices,
   onNavigate,
 }) => {
@@ -45,110 +39,126 @@ export const HomePage: React.FC<HomePageProps> = ({
     (sum, b) => sum + Math.max(0, b.totalSeats - b.occupiedSeats),
     0
   );
-  const activeReaders = studyLogs.filter((l) => l.isActiveNow).length;
 
   return (
-    <div className="space-y-8">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-800 via-indigo-700 to-violet-700 text-white p-6 sm:p-10 shadow-xl">
-        <div className="absolute -top-24 -right-24 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-20 w-72 h-72 bg-violet-400/20 rounded-full blur-3xl pointer-events-none" />
+    <div className="space-y-10">
+      {/* Minimal Clean Hero */}
+      <section className="text-center max-w-3xl mx-auto pt-4 sm:pt-8 space-y-4">
+        <span className="inline-block text-xs font-bold uppercase tracking-widest text-amber-800 bg-amber-100 px-3.5 py-1 rounded-full">
+          A Part of SPB • Satish Pustak Bhandar
+        </span>
+        <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+          {settings.instituteName}
+        </h2>
+        <p className="text-sm sm:text-lg text-slate-600 leading-relaxed">
+          Two dedicated wings under one trusted name — <strong>School Coaching (Class 5th–12th)</strong> and a <strong>Silent Study Library (6 AM – 10 PM)</strong> for competitive exam aspirants.
+        </p>
+      </section>
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-4">
-            <div className="inline-flex items-center gap-2 text-xs font-bold bg-white/15 backdrop-blur px-3.5 py-1.5 rounded-full border border-white/25">
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-              <span>A Part of SPB • Satish Pustak Bhandar</span>
+      {/* Two Separate Vertical Cards (Distinct Colors & Clear Actions) */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Coaching Card — Indigo Theme */}
+        <div className="bg-white rounded-3xl border-2 border-indigo-100 p-6 sm:p-8 shadow-xs hover:border-indigo-300 transition flex flex-col justify-between">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">
+                <BookOpen className="w-3.5 h-3.5" />
+                Coaching Wing
+              </div>
+              <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
+                {openCoachingSeats} seats open
+              </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15]">
-              {settings.instituteName}
-            </h2>
-
-            <p className="text-sm sm:text-base text-indigo-100 max-w-2xl leading-relaxed">
-              Your complete academic & competitive exam hub. Book silent library seats in <strong>4-hour shifts (6 AM – 10 PM)</strong> like movie tickets, or join <strong>Class 5th–12th coaching batches</strong> with instant parent WhatsApp transparency.
+            <h3 className="text-2xl font-extrabold text-slate-900">
+              Coaching Classes (5th – 12th)
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Separate batches for Class 5th–8th, Class 9th–10th Board, and Class 11th–12th (Science & Commerce) with live seat tracking and parent WhatsApp updates.
             </p>
 
-            <div className="flex flex-wrap gap-3 pt-2">
-              <button
-                onClick={() => onNavigate('library')}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-indigo-700 text-sm font-bold hover:bg-indigo-50 transition shadow-md cursor-pointer"
-              >
-                <Armchair className="w-4 h-4" />
-                Book Library Seat
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
-                onClick={() => onNavigate('coaching')}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-600/60 text-white border border-white/30 text-sm font-bold hover:bg-indigo-600 transition cursor-pointer"
-              >
-                <BookOpen className="w-4 h-4" />
-                Coaching Admissions
-              </button>
-            </div>
+            <ul className="space-y-2 text-sm text-slate-700 pt-1">
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0" />
+                Live batch-wise seat availability
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0" />
+                Online admission & 0%-fee UPI payment
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0" />
+                WhatsApp fee receipts & attendance alerts
+              </li>
+            </ul>
           </div>
 
-          {/* Live Stats Cards */}
-          <div className="lg:col-span-5 grid grid-cols-3 lg:grid-cols-1 gap-3">
-            <div className="bg-white/12 backdrop-blur border border-white/20 rounded-2xl p-4 flex flex-col lg:flex-row items-center lg:justify-between text-center lg:text-left gap-2">
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-emerald-400/20 text-emerald-300 hidden sm:block">
-                  <Armchair className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-xs text-indigo-100 font-medium">Library Shift Slots Free</div>
-                  <div className="text-[11px] text-indigo-200 hidden sm:block">6:00 AM – 10:00 PM</div>
-                </div>
+          <button
+            onClick={() => onNavigate('coaching')}
+            className="mt-6 w-full py-3 px-5 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition inline-flex items-center justify-center gap-2 cursor-pointer"
+          >
+            Explore Coaching Batches
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Library Card — Teal Theme */}
+        <div className="bg-white rounded-3xl border-2 border-teal-100 p-6 sm:p-8 shadow-xs hover:border-teal-300 transition flex flex-col justify-between">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full">
+                <Armchair className="w-3.5 h-3.5" />
+                Library Wing
               </div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-emerald-300">
-                {freeShiftSlots}
-              </div>
+              <span className="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg">
+                {freeShiftSlots} shift slots free
+              </span>
             </div>
 
-            <div className="bg-white/12 backdrop-blur border border-white/20 rounded-2xl p-4 flex flex-col lg:flex-row items-center lg:justify-between text-center lg:text-left gap-2">
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-amber-400/20 text-amber-300 hidden sm:block">
-                  <Users className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-xs text-indigo-100 font-medium">Coaching Seats Open</div>
-                  <div className="text-[11px] text-indigo-200 hidden sm:block">Class 5th to 12th</div>
-                </div>
-              </div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-amber-300">
-                {openCoachingSeats}
-              </div>
-            </div>
+            <h3 className="text-2xl font-extrabold text-slate-900">
+              Silent Study Library (6 AM – 10 PM)
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Built for UPSC, SSC, Banking, Railways & State PCS students. Pick your exact seat on our movie-hall seat map in flexible 4-hour shifts.
+            </p>
 
-            <div className="bg-white/12 backdrop-blur border border-white/20 rounded-2xl p-4 flex flex-col lg:flex-row items-center lg:justify-between text-center lg:text-left gap-2">
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-sky-400/20 text-sky-300 hidden sm:block">
-                  <Clock className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-xs text-indigo-100 font-medium">Studying Right Now</div>
-                  <div className="text-[11px] text-indigo-200 hidden sm:block">Live Desk Check-Ins</div>
-                </div>
-              </div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-sky-300">
-                {activeReaders}
-              </div>
-            </div>
+            <ul className="space-y-2 text-sm text-slate-700 pt-1">
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0" />
+                4-hour shifts (6–10 AM, 10–2 PM, 2–6 PM, 6–10 PM)
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0" />
+                AC Cabin, Silent Zone & Window Desks
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0" />
+                Daily Desk QR Check-in & study hours tracker
+              </li>
+            </ul>
           </div>
+
+          <button
+            onClick={() => onNavigate('library')}
+            className="mt-6 w-full py-3 px-5 rounded-xl bg-teal-600 text-white text-sm font-bold hover:bg-teal-700 transition inline-flex items-center justify-center gap-2 cursor-pointer"
+          >
+            View Library Seat Map
+            <ArrowRight className="w-4 h-4" />
+          </button>
         </div>
       </section>
 
-      {/* Notice Board */}
+      {/* Minimal Notice Strip */}
       {notices.length > 0 && (
-        <section className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-col md:flex-row md:items-center gap-3">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1.5 rounded-xl shrink-0 self-start md:self-auto">
+        <section className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col md:flex-row md:items-center gap-3">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 bg-slate-100 px-3 py-1.5 rounded-xl shrink-0 self-start md:self-auto">
             <Bell className="w-3.5 h-3.5" />
-            Latest Notices
+            Notices
           </div>
-          <div className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-2 text-xs text-slate-700">
+          <div className="flex-1 flex flex-wrap gap-x-6 gap-y-1.5 text-xs text-slate-600">
             {notices.slice(0, 3).map((n) => (
-              <div key={n.id} className="bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
-                <span className="font-bold text-indigo-600 mr-1.5">[{n.category}]</span>
+              <div key={n.id}>
+                <span className="font-bold text-slate-900 mr-1">[{n.category}]</span>
                 <span>{n.title}</span>
               </div>
             ))}
@@ -156,121 +166,19 @@ export const HomePage: React.FC<HomePageProps> = ({
         </section>
       )}
 
-      {/* 3 Pillars Grid */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:border-indigo-300 transition flex flex-col justify-between">
-          <div>
-            <div className="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
-              <Armchair className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg font-bold text-slate-900">
-              Silent Study Library (6 AM – 10 PM)
-            </h3>
-            <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-              Dedicated for UPSC, SSC, Banking & State PCS aspirants. Choose any 4-hour shift or combine multiple shifts on our interactive movie-hall seat map.
-            </p>
-            <ul className="mt-4 space-y-1.5 text-xs text-slate-600">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                AC Cabin, Silent Zone & Window Desks
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                Daily QR Check-In & Study Hours Tracker
-              </li>
-            </ul>
-          </div>
-          <button
-            onClick={() => onNavigate('library')}
-            className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600 hover:text-indigo-800 cursor-pointer"
-          >
-            View Live Seat Map <ArrowRight className="w-4 h-4" />
-          </button>
-        </div>
-
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:border-indigo-300 transition flex flex-col justify-between">
-          <div>
-            <div className="w-11 h-11 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center mb-4">
-              <BookOpen className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg font-bold text-slate-900">
-              Coaching Classes (5th to 12th)
-            </h3>
-            <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-              Strong foundation for Class 5th–10th and focused Science & Commerce batches for Class 11th & 12th with small batch sizes and regular Sunday tests.
-            </p>
-            <ul className="mt-4 space-y-1.5 text-xs text-slate-600">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                Live Batch Seat Availability & Online Admission
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                0% Fee UPI QR Payment Support
-              </li>
-            </ul>
-          </div>
-          <button
-            onClick={() => onNavigate('coaching')}
-            className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600 hover:text-indigo-800 cursor-pointer"
-          >
-            Explore Batches <ArrowRight className="w-4 h-4" />
-          </button>
-        </div>
-
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:border-indigo-300 transition flex flex-col justify-between">
-          <div>
-            <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
-              <MessageCircle className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg font-bold text-slate-900">
-              Parent WhatsApp Connect
-            </h3>
-            <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-              Complete transparency for parents. Instant WhatsApp fee receipts, monthly fee reminders, and daily absentee alerts directly from our centralized Admin Center.
-            </p>
-            <ul className="mt-4 space-y-1.5 text-xs text-slate-600">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                1-Click Digital Fee Receipts
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                Direct Parent-Teacher Communication
-              </li>
-            </ul>
-          </div>
-          <button
-            onClick={() => onNavigate('contact')}
-            className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-emerald-600 hover:text-emerald-800 cursor-pointer"
-          >
-            Contact Us <ArrowRight className="w-4 h-4" />
-          </button>
-        </div>
-      </section>
-
-      {/* Part of SPB Banner */}
-      <section className="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-md">
-        <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 uppercase tracking-wider">
-            <Award className="w-4 h-4" />
-            Proud Part of SPB (Satish Pustak Bhandar)
-          </div>
-          <h3 className="text-xl sm:text-2xl font-bold">
-            Need NCERT Books, Exam Guides, or Stationary Kits?
-          </h3>
-          <p className="text-sm text-slate-300">
-            All coaching and library students get priority access to textbooks, registers, and competitive exam material at our sister store, Satish Pustak Bhandar (SPB).
-          </p>
+      {/* Subtle Part of SPB Stationary Link */}
+      <section className="bg-slate-100 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="text-sm text-slate-700">
+          <strong className="text-slate-900">Part of SPB:</strong> Need textbooks, registers, or competitive exam guides? Visit our stationary store.
         </div>
         <a
           href="https://satish-pustak1.vercel.app/"
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-400 text-slate-950 font-bold text-sm hover:bg-amber-300 transition shrink-0"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 text-xs font-bold hover:bg-slate-50 transition shrink-0 self-start sm:self-auto"
         >
-          Visit SPB Stationary Store
-          <ExternalLink className="w-4 h-4" />
+          Visit SPB Stationary
+          <ExternalLink className="w-3.5 h-3.5" />
         </a>
       </section>
     </div>

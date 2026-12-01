@@ -17,7 +17,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
   upiName: 'SPB Coaching & Library',
   adminWhatsapp: '9876543210',
   address: '2nd Floor, Main Market Road (Above Satish Pustak Bhandar - SPB)',
-  adminPin: '1234',
+  adminId: 'spbadmin',
+  adminPassword: 'spb@2026',
 };
 
 export const INITIAL_NOTICES: NoticeItem[] = [
