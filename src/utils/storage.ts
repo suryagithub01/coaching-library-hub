@@ -70,6 +70,15 @@ export const storage = {
       merged.upiId = fallback.upiId;
       merged.upiName = fallback.upiName;
     }
+    if (merged.adminWhatsapp === '9876543210') {
+      merged.adminWhatsapp = fallback.adminWhatsapp;
+    }
+    if (!merged.email?.trim()) {
+      merged.email = fallback.email;
+    }
+    if (merged.address.includes('Main Market Road')) {
+      merged.address = fallback.address;
+    }
     return merged;
   },
   setSettings: (val: AppSettings) =>

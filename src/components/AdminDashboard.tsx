@@ -819,18 +819,33 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
               />
             </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Address / Footer Info
-              </label>
-              <input
-                type="text"
-                value={settingsForm.address}
-                onChange={(e) =>
-                  setSettingsForm({ ...settingsForm, address: e.target.value })
-                }
-                className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
-              />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Address / Location
+                </label>
+                <input
+                  type="text"
+                  value={settingsForm.address}
+                  onChange={(e) =>
+                    setSettingsForm({ ...settingsForm, address: e.target.value })
+                  }
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Contact Email ID
+                </label>
+                <input
+                  type="email"
+                  value={settingsForm.email}
+                  onChange={(e) =>
+                    setSettingsForm({ ...settingsForm, email: e.target.value })
+                  }
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                />
+              </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>

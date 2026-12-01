@@ -15,8 +15,9 @@ export const DEFAULT_SETTINGS: AppSettings = {
   tagline: 'A Part of SPB • Class 5th–12th Coaching & Silent Library (6 AM – 10 PM)',
   upiId: 'spbeducation@okaxis',
   upiName: 'SPB Coaching & Library',
-  adminWhatsapp: '9876543210',
-  address: '2nd Floor, Main Market Road (Above Satish Pustak Bhandar - SPB)',
+  adminWhatsapp: '8709541447',
+  email: 'orders@satishpustakbhandar.in',
+  address: 'Ekta Chowk, Dalmianagar',
   adminId: 'spbadmin',
   adminPassword: 'spb@2026',
 };

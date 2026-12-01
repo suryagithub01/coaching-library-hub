@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   Clock,
+  Mail,
   MapPin,
   MessageCircle,
   Phone,
@@ -69,8 +70,26 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings }) => {
             <div className="flex items-start gap-3">
               <Phone className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
               <div>
-                <div className="font-bold text-slate-900">WhatsApp & Helpline</div>
-                <div className="text-slate-600 text-xs mt-0.5">+91 {settings.adminWhatsapp}</div>
+                <div className="font-bold text-slate-900">Phone & WhatsApp</div>
+                <a
+                  href={`tel:+91${settings.adminWhatsapp}`}
+                  className="text-indigo-700 font-semibold text-xs mt-0.5 hover:underline block"
+                >
+                  +91 {settings.adminWhatsapp}
+                </a>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <Mail className="w-5 h-5 text-teal-600 shrink-0 mt-0.5" />
+              <div>
+                <div className="font-bold text-slate-900">Email ID</div>
+                <a
+                  href={`mailto:${settings.email}`}
+                  className="text-teal-700 font-semibold text-xs mt-0.5 hover:underline block break-all"
+                >
+                  {settings.email}
+                </a>
               </div>
             </div>
           </div>

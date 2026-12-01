@@ -84,6 +84,7 @@ export interface AppSettings {
   upiId: string;
   upiName: string;
   adminWhatsapp: string;
+  email: string;
   address: string;
   adminId: string;
   adminPassword: string;

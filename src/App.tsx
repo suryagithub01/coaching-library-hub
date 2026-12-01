@@ -319,16 +319,21 @@ export function App() {
 
       <footer className="bg-white border-t border-slate-200 py-6 px-4">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <div>
-            <strong className="text-slate-800">{settings.instituteName}</strong> • A Part of{' '}
-            <a
-              href="https://satish-pustak1.vercel.app/"
-              target="_blank"
-              rel="noreferrer"
-              className="text-indigo-600 font-semibold hover:underline"
-            >
-              SPB (Satish Pustak Bhandar)
-            </a>
+          <div className="text-center sm:text-left space-y-0.5">
+            <div>
+              <strong className="text-slate-800">{settings.instituteName}</strong> • A Part of{' '}
+              <a
+                href="https://satish-pustak1.vercel.app/"
+                target="_blank"
+                rel="noreferrer"
+                className="text-indigo-600 font-semibold hover:underline"
+              >
+                SPB (Satish Pustak Bhandar)
+              </a>
+            </div>
+            <div>
+              {settings.address} • +91 {settings.adminWhatsapp} • {settings.email}
+            </div>
           </div>
           <div className="flex flex-wrap items-center gap-4 font-medium">
             <button onClick={() => setActiveTab('home')} className="hover:text-slate-900 cursor-pointer">
