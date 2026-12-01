@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
+import { AboutPage } from './components/AboutPage';
 import { AdminDashboard } from './components/AdminDashboard';
 import { CoachingSection } from './components/CoachingSection';
-import { HeroBanner } from './components/HeroBanner';
+import { ContactPage } from './components/ContactPage';
+import { HomePage } from './components/HomePage';
 import { LibrarySection } from './components/LibrarySection';
 import { type ActiveTab, Navbar } from './components/Navbar';
 import { StudyEngagementSection } from './components/StudyEngagementSection';
@@ -27,7 +29,7 @@ import type {
 import { storage } from './utils/storage';
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('library');
+  const [activeTab, setActiveTab] = useState<ActiveTab>('home');
   const [settings, setSettings] = useState<AppSettings>(() =>
     storage.getSettings(DEFAULT_SETTINGS)
   );
@@ -219,15 +221,16 @@ export function App() {
       />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <HeroBanner
-          settings={settings}
-          bookings={bookings}
-          batches={batches}
-          studyLogs={studyLogs}
-          notices={notices}
-          onNavigate={setActiveTab}
-        />
-
+        {activeTab === 'home' && (
+          <HomePage
+            settings={settings}
+            bookings={bookings}
+            batches={batches}
+            studyLogs={studyLogs}
+            notices={notices}
+            onNavigate={setActiveTab}
+          />
+        )}
         {activeTab === 'library' && (
           <LibrarySection
             shifts={shifts}
@@ -250,6 +253,10 @@ export function App() {
             onCheckOut={handleCheckOut}
           />
         )}
+        {activeTab === 'about' && (
+          <AboutPage settings={settings} onNavigate={setActiveTab} />
+        )}
+        {activeTab === 'contact' && <ContactPage settings={settings} />}
         {activeTab === 'admin' && (
           <AdminDashboard
             students={students}
@@ -274,8 +281,37 @@ export function App() {
         )}
       </main>
 
-      <footer className="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
-        {settings.instituteName} • {settings.address} • Zero-Server Edition
+      <footer className="bg-white border-t border-slate-200 py-6 px-4">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+          <div>
+            <strong className="text-slate-800">{settings.instituteName}</strong> • A Part of{' '}
+            <a
+              href="https://satish-pustak1.vercel.app/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-indigo-600 font-semibold hover:underline"
+            >
+              SPB (Satish Pustak Bhandar)
+            </a>
+          </div>
+          <div className="flex flex-wrap items-center gap-4 font-medium">
+            <button onClick={() => setActiveTab('home')} className="hover:text-indigo-600 cursor-pointer">
+              Home
+            </button>
+            <button onClick={() => setActiveTab('about')} className="hover:text-indigo-600 cursor-pointer">
+              About Us
+            </button>
+            <button onClick={() => setActiveTab('contact')} className="hover:text-indigo-600 cursor-pointer">
+              Contact Us
+            </button>
+            <button onClick={() => setActiveTab('library')} className="hover:text-indigo-600 cursor-pointer">
+              Library
+            </button>
+            <button onClick={() => setActiveTab('coaching')} className="hover:text-indigo-600 cursor-pointer">
+              Coaching
+            </button>
+          </div>
+        </div>
       </footer>
     </div>
   );

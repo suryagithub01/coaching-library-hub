@@ -11,12 +11,12 @@ import type {
 } from '../types';
 
 export const DEFAULT_SETTINGS: AppSettings = {
-  instituteName: 'VidyaSagar Coaching & Study Library',
-  tagline: 'Class 5th–12th Coaching • Govt Exam Silent Library (6 AM – 10 PM)',
-  upiId: 'vidyasagar@okaxis',
-  upiName: 'VidyaSagar Institute',
+  instituteName: 'SPB Coaching & Study Library',
+  tagline: 'A Part of SPB • Class 5th–12th Coaching & Govt Exam Library (6 AM – 10 PM)',
+  upiId: 'spbeducation@okaxis',
+  upiName: 'SPB Coaching & Library',
   adminWhatsapp: '9876543210',
-  address: '2nd Floor, Main Market Road (Above Stationary Hub)',
+  address: '2nd Floor, Main Market Road (Above Satish Pustak Bhandar - SPB)',
   adminPin: '1234',
 };
 
