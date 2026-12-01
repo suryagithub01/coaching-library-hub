@@ -101,16 +101,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => handleNavClick('home')}
               className="flex items-center gap-3 text-left cursor-pointer"
             >
-              <div className="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center font-extrabold text-xs tracking-wide shrink-0">
+              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-600 to-teal-600 text-white flex items-center justify-center font-extrabold text-xs tracking-wide shrink-0 shadow-xs">
                 SPB
               </div>
               <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-sm sm:text-base font-bold text-slate-900 leading-tight">
-                    {settings.instituteName}
-                  </span>
-                </div>
-                <p className="text-[11px] text-slate-500">Part of SPB</p>
+                <span className="text-sm sm:text-base font-extrabold text-slate-900 leading-tight block">
+                  {settings.instituteName}
+                </span>
+                <p className="text-[11px] text-slate-500">Coaching & Silent Library</p>
               </div>
             </button>
 
