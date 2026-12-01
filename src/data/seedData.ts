@@ -11,8 +11,8 @@ import type {
 } from '../types';
 
 export const DEFAULT_SETTINGS: AppSettings = {
-  instituteName: 'SPB Coaching & Study Library',
-  tagline: 'A Part of SPB • Class 5th–12th Coaching & Govt Exam Library (6 AM – 10 PM)',
+  instituteName: 'SPB Coaching & Library',
+  tagline: 'A Part of SPB • Class 5th–12th Coaching & Silent Library (6 AM – 10 PM)',
   upiId: 'spbeducation@okaxis',
   upiName: 'SPB Coaching & Library',
   adminWhatsapp: '9876543210',

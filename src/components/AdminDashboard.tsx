@@ -14,13 +14,16 @@ import {
   UserCheck,
   UserX,
 } from 'lucide-react';
+import { StudyEngagementSection } from './StudyEngagementSection';
 import type {
   AppSettings,
   CoachingBatch,
   CoachingStudent,
+  ExamPrep,
   LibraryBooking,
   LibraryShift,
   NoticeItem,
+  StudyLog,
 } from '../types';
 import { buildWhatsAppUrl } from '../utils/storage';
 
@@ -29,6 +32,7 @@ interface AdminDashboardProps {
   batches: CoachingBatch[];
   bookings: LibraryBooking[];
   shifts: LibraryShift[];
+  studyLogs: StudyLog[];
   notices: NoticeItem[];
   settings: AppSettings;
   onToggleFeeStatus: (studentId: string) => void;
@@ -39,6 +43,8 @@ interface AdminDashboardProps {
   onRemoveBooking: (bookingId: string) => void;
   onRenewBooking: (bookingId: string) => void;
   onUpdateShiftFee: (shiftId: string, fee: number) => void;
+  onCheckIn: (studentName: string, seatNumber: string, examPrep: ExamPrep) => void;
+  onCheckOut: (logId: string) => void;
   onAddNotice: (notice: NoticeItem) => void;
   onDeleteNotice: (noticeId: string) => void;
   onUpdateSettings: (newSettings: AppSettings) => void;
@@ -51,6 +57,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   batches,
   bookings,
   shifts,
+  studyLogs,
   notices,
   settings,
   onToggleFeeStatus,
@@ -61,6 +68,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   onRemoveBooking,
   onRenewBooking,
   onUpdateShiftFee,
+  onCheckIn,
+  onCheckOut,
   onAddNotice,
   onDeleteNotice,
   onUpdateSettings,
@@ -79,7 +88,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [authError, setAuthError] = useState(false);
 
   const [activeSubTab, setActiveSubTab] = useState<
-    'coaching' | 'batches' | 'library' | 'notices' | 'settings'
+    'coaching' | 'batches' | 'library' | 'studylogs' | 'notices' | 'settings'
   >('coaching');
 
   const [studentSearch, setStudentSearch] = useState('');
@@ -292,6 +301,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 { id: 'coaching', label: 'Students & WhatsApp' },
                 { id: 'batches', label: 'Manage Batches' },
                 { id: 'library', label: 'Library & Shifts' },
+                { id: 'studylogs', label: 'Study Logs (Private)' },
                 { id: 'notices', label: 'Notice Board' },
                 { id: 'settings', label: 'UPI & Settings' },
               ] as const
@@ -717,7 +727,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           </div>
         )}
 
-        {/* 4. Notice Board Manager */}
+        {/* 4. Private Study Logs */}
+        {activeSubTab === 'studylogs' && (
+          <StudyEngagementSection
+            studyLogs={studyLogs}
+            onCheckIn={onCheckIn}
+            onCheckOut={onCheckOut}
+          />
+        )}
+
+        {/* 5. Notice Board Manager */}
         {activeSubTab === 'notices' && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <form

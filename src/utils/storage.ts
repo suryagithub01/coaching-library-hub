@@ -57,8 +57,21 @@ export const storage = {
   setStudents: (val: CoachingStudent[]) =>
     saveToStorage(STORAGE_KEYS.STUDENTS, val),
 
-  getSettings: (fallback: AppSettings) =>
-    loadFromStorage(STORAGE_KEYS.SETTINGS, fallback),
+  getSettings: (fallback: AppSettings): AppSettings => {
+    const saved = loadFromStorage<Partial<AppSettings>>(STORAGE_KEYS.SETTINGS, {});
+    const merged: AppSettings = {
+      ...fallback,
+      ...saved,
+      adminId: saved.adminId?.trim() ? saved.adminId : fallback.adminId,
+      adminPassword: saved.adminPassword?.trim() ? saved.adminPassword : fallback.adminPassword,
+    };
+    if (merged.instituteName.toLowerCase().includes('vidyasagar')) {
+      merged.instituteName = fallback.instituteName;
+      merged.upiId = fallback.upiId;
+      merged.upiName = fallback.upiName;
+    }
+    return merged;
+  },
   setSettings: (val: AppSettings) =>
     saveToStorage(STORAGE_KEYS.SETTINGS, val),
 

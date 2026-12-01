@@ -6,7 +6,6 @@ import { ContactPage } from './components/ContactPage';
 import { HomePage } from './components/HomePage';
 import { LibrarySection } from './components/LibrarySection';
 import { type ActiveTab, Navbar } from './components/Navbar';
-import { StudyEngagementSection } from './components/StudyEngagementSection';
 import {
   DEFAULT_SETTINGS,
   INITIAL_BATCHES,
@@ -254,6 +253,7 @@ export function App() {
             batches={batches}
             bookings={bookings}
             shifts={shifts}
+            studyLogs={studyLogs}
             notices={notices}
             settings={settings}
             onToggleFeeStatus={handleToggleFeeStatus}
@@ -264,6 +264,8 @@ export function App() {
             onRemoveBooking={handleRemoveBooking}
             onRenewBooking={handleRenewBooking}
             onUpdateShiftFee={handleUpdateShiftFee}
+            onCheckIn={handleCheckIn}
+            onCheckOut={handleCheckOut}
             onAddNotice={handleAddNotice}
             onDeleteNotice={handleDeleteNotice}
             onUpdateSettings={setSettings}
@@ -307,13 +309,6 @@ export function App() {
             batches={batches}
             onAddStudent={handleAddStudent}
             settings={settings}
-          />
-        )}
-        {activeTab === 'engagement' && (
-          <StudyEngagementSection
-            studyLogs={studyLogs}
-            onCheckIn={handleCheckIn}
-            onCheckOut={handleCheckOut}
           />
         )}
         {activeTab === 'about' && (

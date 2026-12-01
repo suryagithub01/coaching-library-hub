@@ -361,14 +361,16 @@ export const LibrarySection: React.FC<LibrarySectionProps> = ({
                     title={
                       status === 'available'
                         ? `Seat ${seat.seatNumber} (${seat.zone}) - Available`
-                        : `Seat ${seat.seatNumber} - ${info?.booking?.studentName} (${info?.booking?.examPrep}, expires ${info?.booking?.expiryDate})`
+                        : status === 'expiring'
+                        ? `Seat ${seat.seatNumber} - Expiring Soon`
+                        : `Seat ${seat.seatNumber} - Booked`
                     }
                     className={`w-11 h-11 rounded-lg flex flex-col items-center justify-center text-xs font-bold transition ${classes}`}
                   >
                     <span>{seat.seatNumber}</span>
-                    {status !== 'available' && info?.booking && (
-                      <span className="text-[8px] font-normal leading-none truncate max-w-[38px]">
-                        {info.booking.examPrep}
+                    {status !== 'available' && (
+                      <span className="text-[8px] font-medium leading-none opacity-75">
+                        {status === 'expiring' ? 'Soon' : 'Full'}
                       </span>
                     )}
                   </button>

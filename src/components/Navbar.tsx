@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   Armchair,
   BookOpen,
-  Clock,
   Home,
   Info,
   Menu,
@@ -17,7 +16,6 @@ export type ActiveTab =
   | 'home'
   | 'coaching'
   | 'library'
-  | 'engagement'
   | 'about'
   | 'contact';
 
@@ -60,13 +58,6 @@ export const Navbar: React.FC<NavbarProps> = ({
       label: 'Library',
       shortLabel: 'Library',
       icon: <Armchair className="w-4 h-4" />,
-      activeClass: 'bg-teal-600 text-white',
-    },
-    {
-      id: 'engagement',
-      label: 'Study Hours',
-      shortLabel: 'Hours',
-      icon: <Clock className="w-4 h-4" />,
       activeClass: 'bg-teal-600 text-white',
     },
     {
