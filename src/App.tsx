@@ -269,9 +269,11 @@ export function App() {
         <header className="bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-3.5">
           <div className="max-w-7xl mx-auto flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center font-extrabold text-xs">
-                SPB
-              </div>
+              <img
+                src="/images/spb-logo.jpg"
+                alt="SPB Logo"
+                className="w-9 h-9 rounded-lg object-cover border border-slate-200 bg-white shrink-0"
+              />
               <div>
                 <h1 className="text-sm sm:text-base font-bold text-slate-900">
                   {settings.instituteName} — Owner Admin
@@ -353,20 +355,27 @@ export function App() {
 
       <footer className="bg-white border-t border-slate-200 py-6 px-4">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <div className="text-center sm:text-left space-y-0.5">
-            <div>
-              <strong className="text-slate-800">{settings.instituteName}</strong> • A Part of{' '}
-              <a
-                href="https://satish-pustak1.vercel.app/"
-                target="_blank"
-                rel="noreferrer"
-                className="text-indigo-600 font-semibold hover:underline"
-              >
-                SPB (Satish Pustak Bhandar)
-              </a>
-            </div>
-            <div>
-              {settings.address} • +91 {settings.adminWhatsapp} • {settings.email}
+          <div className="flex items-center gap-3 text-center sm:text-left">
+            <img
+              src="/images/spb-logo.jpg"
+              alt="SPB Logo"
+              className="w-10 h-10 rounded-lg object-cover border border-slate-200 bg-white shrink-0 hidden sm:block"
+            />
+            <div className="space-y-0.5">
+              <div>
+                <strong className="text-slate-800">{settings.instituteName}</strong> • A Part of{' '}
+                <a
+                  href="https://satish-pustak1.vercel.app/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-indigo-600 font-semibold hover:underline"
+                >
+                  SPB (Satish Pustak Bhandar)
+                </a>
+              </div>
+              <div>
+                {settings.address} • +91 {settings.adminWhatsapp} • {settings.email}
+              </div>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-4 font-medium">

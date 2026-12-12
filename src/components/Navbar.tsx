@@ -101,9 +101,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => handleNavClick('home')}
               className="flex items-center gap-3 text-left cursor-pointer"
             >
-              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-600 to-teal-600 text-white flex items-center justify-center font-extrabold text-xs tracking-wide shrink-0 shadow-xs">
-                SPB
-              </div>
+              <img
+                src="/images/spb-logo.jpg"
+                alt="SPB Logo"
+                className="w-10 h-10 rounded-lg object-cover border border-slate-200 shadow-xs shrink-0 bg-white"
+              />
               <div>
                 <span className="text-sm sm:text-base font-extrabold text-slate-900 leading-tight block">
                   {settings.instituteName}
